@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redline MD redesign v3</title>
+<meta name="claude:search" content="Third version of a redesigned landing page for Redline MD, an AI service that reviews and redlines physician employment contracts for a flat $199. Clean white page with doctor photography, the logo's navy and red, scroll animations, fanned report cards over a hero photo, a navy band of priced clauses, pricing with security badges and a three-step start flow. Website prototype, landing page mockup.">
+<style>
+/* VOICE  calm, confident, professional: legal tech sold to doctors
+   IDEA   the redlined contract: risky wording struck in red, the fix written in
+   PICTURE a doctor reading papers, with report cards fanned over the photo
+   COLOUR white, the logo's navy and red, greys; green only inside redlines
+   TYPE   Inter variable (self-hosted), 600 tight display, 400/500 text
+   LAYOUT left hero over a full-width photo panel; centred section heads; alternating feature rows */
+@font-face{font-family:"Inter";src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#0f1a2a;--ink2:#4a5261;--mute:#868d99;--line:#e8eaee;--panel:#f5f6f8;--navy:#0e2d50;--red:#d21f1a;--red2:#b01612;--grn:#1b7a46}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;border:0;font:inherit;font-weight:560;font-size:16px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.dark{background:var(--ink);color:#fff}.dark:hover{background:var(--navy);box-shadow:0 8px 24px -10px rgba(14,45,80,.6)}
+.ghost{background:var(--panel);color:var(--ink)}.ghost:hover{background:#e9ebef}
+.lg{height:54px;padding:0 26px;font-size:16.5px}.sm{height:40px;padding:0 16px;font-size:14.5px;border-radius:10px}
+.arw{display:inline-block;transition:transform .25s cubic-bezier(.3,.7,.3,1)}
+.btn:hover .arw,.tlink:hover .arw{transform:translateX(4px)}
+.tlink{display:inline-flex;align-items:center;gap:8px;font-weight:560;text-decoration:none;color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--ink2)}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--red)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.shown{opacity:1;transform:none}
+.js .words .w{color:#c9cdd4;transition:color .5s ease}
+.js .words.shown .w{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.js .words .w{color:inherit}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.concept{background:var(--ink);color:#d3d7de;font-size:13px;line-height:1.4;text-align:center;padding:9px max(5vw,16px)}
+.concept b{color:#fff;font-weight:560}
+@media (max-width:700px){.concept .cl{display:none}.concept{font-size:12.5px}}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.on{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{height:40px;width:auto}
+.links{display:flex;gap:30px;margin-left:auto;font-size:15px;color:var(--ink2)}
+.links a{position:relative;text-decoration:none;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.links a:hover{color:var(--ink)}.links a:hover::after{transform:scaleX(1)}
+.nav .btn{margin-left:12px;gap:0}
+@media (max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+@media (max-width:420px){.nav .btn .long{display:none}.logo img{height:34px}}
+</style>
+<div class="concept" role="note"><b>Redesign concept</b> by Aline da Silva<span class="cl"> for a Foundey design challenge</span>. Not affiliated with Redline MD.<span class="cl"> Nothing entered here is sent or charged.</span></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="logo-redlinemd.png" alt="Redline MD, medical contract review" width="180" height="40"></a>
+    <nav class="links" aria-label="Main"><a href="#report">Sample report</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <button class="btn dark sm" data-start>Review<span class="long">&nbsp;my contract</span></button>
+  </div>
+</header>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,88px)}
+.hero h1{margin-top:20px;max-width:1200px;font-size:clamp(38px,5.2vw,74px);letter-spacing:-.045em}
+.hero h1 .g{display:block;color:#9aa1ad}
+.sig{display:inline-block;width:2.5em;height:.92em;margin-left:.22em;vertical-align:-.16em}
+.sig svg{width:100%;height:100%;overflow:visible}
+.sig path{stroke:var(--navy);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.sig .s1{animation:sign 6.5s .6s cubic-bezier(.45,.05,.35,1) infinite}
+.sig .s2{stroke:var(--red);stroke-width:2.6;animation:sign2 6.5s .6s ease infinite}
+@keyframes sign{0%{stroke-dashoffset:1;opacity:1}28%{stroke-dashoffset:0}86%{stroke-dashoffset:0;opacity:1}96%{opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes sign2{0%,26%{stroke-dashoffset:1;opacity:1}36%{stroke-dashoffset:0}86%{stroke-dashoffset:0;opacity:1}96%{opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.sig path{stroke-dashoffset:0}}
+
+
+.hero .sub{margin-top:22px;max-width:560px;font-size:clamp(17px,1.4vw,19px);color:var(--ink2)}
+.hero .sub b{color:var(--ink);font-weight:600}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
+.micro{margin-top:16px;font-size:14px;color:var(--mute)}
+.micro b{color:var(--ink);font-weight:560}
+.stage{position:relative;margin-top:clamp(40px,5vw,64px);height:clamp(480px,46vw,640px);border-radius:24px;overflow:hidden;background:#d9dde3}
+.stage>img{position:absolute;inset:0;width:100%;height:110%;object-fit:cover;object-position:45% 0%;filter:saturate(.85);will-change:transform}
+.stage::after{content:"";position:absolute;inset:0;background:rgba(15,26,42,.12)}
+.fan{position:absolute;z-index:2;left:50%;bottom:8%;width:min(560px,86%);height:300px;transform:translateX(-50%)}
+.fan .c{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 2px 6px rgba(15,26,42,.08),0 30px 70px -24px rgba(15,26,42,.45);will-change:transform}
+.fan .side{width:300px;height:190px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:18px 20px}
+.fan .side[data-side="-1"]{left:0;right:auto}
+.fan .side[data-side="1"]{left:auto;right:0;text-align:right}
+.fan .side small{display:block;font-size:13px;color:var(--mute)}
+.fan .side b{display:block;margin-top:4px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.fan .side span{display:inline-block;margin-top:12px;font-size:13px;font-weight:560}
+.doc-h{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}
+.doc-h b{color:var(--ink);font-weight:560}
+.risk{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:560;color:var(--red2);white-space:nowrap}
+.risk::before{content:"";width:7px;height:7px;background:var(--red)}
+.main h3{margin-top:12px;font-size:18px;letter-spacing:-.02em}
+.clause{margin-top:8px;font-size:15px;line-height:1.7;color:var(--ink2)}
+.clause del{text-decoration:none;color:#8f2a23;background:linear-gradient(var(--red),var(--red)) 0 56%/0% 1.5px no-repeat;transition:background-size .9s cubic-bezier(.6,0,.2,1)}
+.clause ins{text-decoration:none;color:var(--grn);border-bottom:1.5px solid currentColor;opacity:0;transition:opacity .6s .8s ease}
+.clause.go del{background-size:100% 1.5px}.clause.go ins{opacity:1}
+.doc-f{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.doc-f strong{color:var(--red2);font-weight:600}
+@media (max-width:1100px){.fan .side{display:none}}
+@media (max-width:760px){.fan{height:auto;bottom:16px}.fan .main{position:relative}}
+@media (max-width:640px){
+  .stage{height:auto;overflow:visible;background:none;border-radius:0}
+  .stage::after{display:none}
+  .stage>img{position:relative;height:300px;border-radius:20px;object-position:40% 0%}
+  .fan{position:relative;left:auto;bottom:auto;width:auto;margin:-64px 10px 0;transform:none}
+  .hrow .btn{width:100%}
+  .doc-h .sec{display:none}
+}
+</style>
+<main id="top">
+<section class="hero wrap" aria-labelledby="h1">
+  <span class="eyebrow rv">Physician contract review</span>
+  <h1 id="h1" class="rv">Know what you’re signing.<span class="sig" aria-hidden="true"><svg viewBox="0 0 300 110" fill="none"><path class="s1" pathLength="1" d="M12 72C22 34 42 10 54 20c10 9-12 50-24 60-6 6-8-2 0-10 14-14 36-20 44-12 6 6-4 16 2 16 10 0 16-22 24-22s0 20 8 20c10 0 16-26 26-28s2 26 12 26c10 0 20-30 30-40 6-6 10 4 4 18-8 18-12 32-2 30 14-2 28-22 38-22 8 0 4 14 14 12 14-2 32-14 60-18"/><path class="s2" pathLength="1" d="M44 94c70-8 160-8 236-12"/></svg></span> <span class="g">Your contract, reviewed in 24 hours.</span></h1>
+  <p class="sub rv">Upload your employment contract. We flag the clauses that could cost you, like <b>$10,000+ in tail coverage</b>, and give you the wording to ask for instead.</p>
+  <div class="hrow rv">
+    <button class="btn dark lg" data-start>Review my contract · $199 <span class="arw" aria-hidden="true">→</span></button>
+    <a class="tlink" href="#report">See what you get <span class="arw" aria-hidden="true">→</span></a>
+  </div>
+  <p class="micro rv"><b>$199 flat.</b> Contract attorneys charge $500+.</p>
+
+  <div class="stage" id="stage">
+    <img src="img/hero3.jpg" alt="A young physician smiling at a tablet in a bright hospital" width="2400" height="1266" id="heroImg">
+    <div class="fan" id="fan">
+      <div class="c side" data-side="-1" aria-hidden="true"><small>Non-compete</small><b>25 mi · 2 years</b><span>Negotiable</span></div>
+      <div class="c side" data-side="1" aria-hidden="true"><small>Sign-on bonus</small><b>Repay up to $20k</b><span>Ask to prorate</span></div>
+      <article class="c main" aria-label="Example of a redlined clause from a Redline MD report">
+        <div class="doc-h"><b>Employment agreement</b><span class="sec">Section 9.2</span><span class="risk">High risk</span></div>
+        <h3>Tail coverage</h3>
+        <p class="clause" id="heroClause">If this Agreement ends for any reason, <del>Physician shall purchase tail coverage at Physician’s own expense.</del> <ins>Employer shall provide tail coverage at no cost to Physician.</ins></p>
+        <div class="doc-f"><span>If unchanged</span><strong>$10,000+ out of pocket</strong></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.band{padding-top:clamp(88px,10vw,148px)}
+.trust{padding-top:clamp(56px,6vw,88px)}
+.trust>p{text-align:center;font-size:17px;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.st{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding-left:18px;border-left:1px solid var(--line);position:relative}
+.st::before{content:"";position:absolute;left:-4px;top:0;width:7px;height:7px;background:var(--sq,var(--red))}
+.st strong{font-size:clamp(40px,4vw,56px);font-weight:600;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.st span{font-size:15px;color:var(--ink2);line-height:1.35}
+@media (max-width:760px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="trust wrap" aria-label="Redline MD in numbers">
+  <p class="rv">Built for physicians signing their first, or next, contract</p>
+  <div class="stats">
+    <div class="st rv"><strong data-count="3000" data-suffix="+">3,000+</strong><span>healthcare professionals have used Redline MD</span></div>
+    <div class="st rv" style="--sq:var(--navy)"><strong data-count="199" data-prefix="$">$199</strong><span>flat, compared with $500+ for an attorney</span></div>
+    <div class="st rv" style="--sq:#9aa1ad"><strong data-count="24" data-suffix="h">24h</strong><span>from upload to your full report</span></div>
+  </div>
+</section>
+
+<style>
+.head{text-align:center;max-width:820px;margin:0 auto clamp(36px,4vw,56px)}
+.head .eyebrow{margin-bottom:18px}
+.head h2{font-size:clamp(34px,4vw,56px)}
+.head p{margin:18px auto 0;max-width:560px;font-size:17.5px;color:var(--ink2)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.k{border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.k:hover{transform:translateY(-4px);border-color:#dcdfe5;box-shadow:0 20px 40px -28px rgba(15,26,42,.35)}
+.k h3{font-size:19px;letter-spacing:-.02em}
+.k>p{margin-top:8px;font-size:15px;color:var(--ink2)}
+.frag{margin-top:24px;flex:1;display:flex}
+.frag .box{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:248px;background:var(--panel);border-radius:14px;padding:20px}
+.frag .row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:560}
+.frag .row em{white-space:nowrap;font-style:normal;font-size:12.5px;color:var(--red2);display:flex;align-items:center;gap:6px}
+.frag .row em::before{content:"";width:6px;height:6px;background:var(--red)}
+.frag .sk{height:8px;border-radius:4px;background:#e3e6eb;margin-top:10px}
+.frag .num{font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.frag small{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.frag .q{font-size:16px;line-height:1.6;color:var(--ink2);background:#fff;border-radius:10px;padding:16px 18px}
+.frag .q ins{text-decoration:none;color:var(--grn);border-bottom:1.5px solid currentColor}
+.center{text-align:center;margin-top:28px}
+.frag .row{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.frag .row+.row{margin-top:8px}
+.frag .row.lo em{color:var(--mute)}.frag .row.lo em::before{background:#b9bfc9}
+.k.shown .r1{opacity:1;transform:none;transition-delay:.25s}.k.shown .r2{opacity:1;transform:none;transition-delay:.45s}.k.shown .r3{opacity:1;transform:none;transition-delay:.65s}
+.bars{display:grid;gap:22px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.bar i{grid-column:1/-1;display:block;height:10px;border-radius:5px;background:#e3e6eb;position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;border-radius:5px;transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .3s}
+.bar .b1::after{background:var(--red);right:auto;width:3%}
+.bar .b2::after{background:var(--navy)}
+.k.shown .bar i::after{transform:scaleX(1)}
+.bar b{grid-row:1;grid-column:2;color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}
+.bar span{grid-row:1;grid-column:1}
+.q{min-height:5.6em}
+.caret{display:inline-block;width:1.5px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.up .file{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--panel);font-size:12.5px;white-space:nowrap;overflow:hidden;font-weight:560;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.up .file svg{flex:none}
+.up .pb{height:4px;border-radius:2px;background:#e3e6eb;margin-top:10px;overflow:hidden}
+.up .pb i{display:block;height:100%;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.up .stt{margin-top:8px;font-size:12.5px;color:var(--mute)}
+.up.go .file{opacity:1;transform:none}
+.up.go .pb i{transform:scaleX(1);transition:transform 1.6s cubic-bezier(.4,0,.2,1) .4s}
+
+@media (max-width:960px){.three{grid-template-columns:1fr}}
+</style>
+<section class="band wrap" id="report" aria-labelledby="h2r">
+  <div class="head">
+    <span class="eyebrow rv">The report</span>
+    <h2 id="h2r" class="words">Everything you need to negotiate, in one clear report</h2>
+    <p class="rv">A short PDF, back in 24 hours. No legalese, no hourly bills.</p>
+  </div>
+  <div class="three">
+    <article class="k rv"><h3>Risks in plain English</h3><p>Every clause that works against you, explained.</p>
+      <div class="frag"><div class="box"><div class="row r1">Sign-on bonus<em>High risk</em></div><div class="row r2">Tail coverage<em>High risk</em></div><div class="row r3 lo">Binding arbitration<em>Note</em></div></div></div></article>
+    <article class="k rv"><h3>What each one could cost</h3><p>Dollar estimates, so you know what to push on.</p>
+      <div class="frag"><div class="box"><div class="bars"><div class="bar"><span>Your review</span><i class="b1"></i><b>$199</b></div><div class="bar"><span>Likely savings</span><i class="b2"></i><b>$20k–$40k</b></div></div></div></div></article>
+    <article class="k rv"><h3>Wording to send back</h3><p>Replacement clauses, ready to paste into your reply.</p>
+      <div class="frag"><div class="box"><p class="q" id="type" aria-label="The sign-on bonus is prorated after year one.">“<span id="t1"></span><ins id="t2"></ins><span class="caret"></span>”</p></div></div></article>
+  </div>
+  <p class="center rv"><a class="tlink" href="https://drive.google.com/file/d/1Tkgo8HMq822U5ajoil6MlUDR917C6CVU/view">Open a sample report <span class="arw" aria-hidden="true">→</span></a></p>
+</section>
+
+<style>
+.navyband{position:relative;margin-top:clamp(88px,10vw,148px);background:#0a1c33;color:#fff;overflow:hidden}
+.nb{position:relative;max-width:1360px;margin:0 auto;min-height:1080px;display:flex;align-items:center;justify-content:center;padding:120px max(4vw,16px)}
+.navyband .inner{position:relative;z-index:2;max-width:620px;text-align:center;margin-top:70px}
+.navyband h2{font-size:clamp(36px,4.2vw,60px);color:#fff}
+.js .navyband .words .w{color:rgba(255,255,255,.2)}
+.js .navyband .words.shown .w{color:#fff}
+.navyband .inner p{margin:22px auto 0;max-width:520px;font-size:17.5px;color:rgba(255,255,255,.66)}
+.navyband .inner .btn{margin-top:30px;background:#fff;color:var(--ink)}
+.navyband .inner .btn:hover{background:#eef0f3}
+.oc{position:absolute;z-index:1;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.015);font-size:14px;color:rgba(255,255,255,.62);will-change:transform;opacity:0;transition:opacity .9s ease}
+.navyband.on .oc{opacity:1}
+.oc b{color:#fff;font-weight:600}
+.oc .lbl{font-size:13px;color:rgba(255,255,255,.55)}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#fff}
+.dots i.o{background:none;box-shadow:inset 0 0 0 2px #fff}
+.dots.r i{background:#ff6b63}.dots.r i.o{background:none;box-shadow:inset 0 0 0 2px #ff6b63}
+.c1{left:3%;top:4%;width:370px;padding:18px}
+.c1 .hd{display:flex;align-items:center;gap:12px}
+.c1 .ic{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center}
+.c1 .hd b{display:block;font-size:16px}
+.c1 .sc{margin-left:auto;text-align:right}
+.c1 .sc b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1}
+.c1 .in3{margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px 12px}
+.c1 .in3>b{font-size:15px;font-weight:560}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;height:108px;margin-top:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.ch div{position:relative;height:var(--h);border-radius:8px 8px 0 0;background:rgba(255,255,255,.9);transform:scaleY(0);transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ch div:first-child{background:#ff6b63}
+.navyband.on .ch div{transform:none}
+.ch div:nth-child(2){transition-delay:.12s}.ch div:nth-child(3){transition-delay:.24s}
+.ch span{position:absolute;left:8px;top:6px;font-size:13px;font-weight:600;color:#0a1c33}
+.chl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;font-size:12.5px;text-align:center}
+.pills{right:4%;top:9%;display:grid;gap:12px;justify-items:end;border:0;background:none;border-radius:0}
+.pill2{display:flex;align-items:center;gap:16px;padding:12px 20px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:15px;color:#fff;white-space:nowrap}
+.pill2 b{font-size:16px}
+.pill2:last-child{margin-right:48px}
+.sts{left:2%;bottom:20%;border:0;background:none;border-radius:0;display:grid;gap:14px}
+.st2{width:270px;padding:18px 20px;border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.st2 b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.st2:last-child{margin-left:56px}
+.lst{right:3%;bottom:24%;width:360px;padding:20px}
+.lst>b{display:block;font-size:17px;margin-bottom:18px}
+.lr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:13px;color:rgba(255,255,255,.75)}
+.lr+.lr{margin-top:12px}
+.lr i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.lr i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c,#fff);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.navyband.on .lr i::after{transform:none}
+.lr em{font-style:normal;color:#fff;font-weight:600}
+.rep{left:50%;bottom:4%;width:520px;margin-left:-260px;padding:16px;background:#0a1c33}
+.rep .hd{display:flex;align-items:center;gap:12px}
+.rep .bdg{width:34px;height:34px;border-radius:9px;background:#fff;color:#0a1c33;display:grid;place-items:center;font-weight:700;font-size:13px}
+.rep .hd b{font-size:16px}
+.rep .hd .more2{margin-left:auto;letter-spacing:2px}
+.rep .row3{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:12px;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04)}
+.rep .row3 b{display:block;font-size:22px;letter-spacing:-.02em}
+.rep .row3 span{font-size:12.5px}
+.stack{position:absolute;left:24px;right:24px;bottom:-12px;height:12px;border:1px solid rgba(255,255,255,.1);border-top:0;border-radius:0 0 14px 14px;z-index:-1}
+.stack.s2{left:48px;right:48px;bottom:-24px}
+@media (max-width:1180px){
+  .nb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c1 pl" "tx tx" "st ls" "rp rp";gap:18px;align-items:start;min-height:0;padding:88px max(5vw,16px) 96px}
+  .oc{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:0;transform:none!important;width:auto}
+  .c1{grid-area:c1}.pills{grid-area:pl;align-self:center;justify-items:end}.sts{grid-area:st}.lst{grid-area:ls}.rep{grid-area:rp;width:min(560px,100%);margin:0 auto}
+  .navyband .inner{grid-area:tx;margin:40px auto;max-width:620px}
+  .pill2:last-child{margin-right:0}
+  .st2{width:auto}.st2:last-child{margin-left:0}
+  .ch{height:96px}
+}
+@media (max-width:640px){
+  .nb{grid-template-columns:minmax(0,1fr);grid-template-areas:"tx" "c1" "pl" "st" "ls" "rp";padding:72px 16px 80px;gap:14px}
+  .navyband .inner{margin:0 0 24px}
+  .pills{justify-items:start}
+  .pill2{font-size:14px;gap:12px;padding:10px 16px}
+  .c1 .sc b{font-size:24px}
+  .rep .row3{grid-template-columns:1fr 1fr}.rep .row3>div:last-child{display:none}
+}
+</style>
+<section class="navyband" id="nband" aria-labelledby="h2n">
+  <div class="nb">
+    <div class="oc c1" data-speed=".08" aria-hidden="true">
+      <div class="hd"><span class="ic"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 1.8h6.5L14 5.3v10a.9.9 0 01-.9.9H4a.9.9 0 01-.9-.9V2.7a.9.9 0 01.9-.9z" fill="none" stroke="#fff" stroke-width="1.3"/></svg></span><span><span class="lbl">Contract</span><b>Employment agreement</b></span><span class="sc"><span class="lbl">Risk level</span><b>High</b></span></div>
+      <div class="in3"><b>Up to, if unchanged</b>
+        <div class="ch"><div style="--h:100%"><span>$20k</span></div><div style="--h:74%"><span>$15k/yr</span></div><div style="--h:52%"><span>$10k+</span></div></div>
+        <div class="chl"><span>Sign-on bonus</span><span>Moonlighting</span><span>Tail coverage</span></div>
+      </div>
+    </div>
+    <div class="oc pills" data-speed="-.06" aria-hidden="true">
+      <div class="pill2">Tail coverage <b>High</b> <span class="dots r"><i></i><i></i><i></i><i></i><i class="o"></i></span></div>
+      <div class="pill2">Non-compete <b>Medium</b> <span class="dots"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></span></div>
+    </div>
+    <div class="oc sts" data-speed="-.1" aria-hidden="true">
+      <div class="st2"><b>$20,000</b>Sign-on bonus you could owe back</div>
+      <div class="st2"><b>90 days</b>Notice before you can leave</div>
+    </div>
+    <div class="oc lst" data-speed=".07" aria-hidden="true"><b>Savings if negotiated</b>
+      <div class="lr"><span>Sign-on bonus</span><em>$5k–$20k</em><i style="--w:92%;--c:#ff6b63"></i></div>
+      <div class="lr"><span>Moonlighting</span><em>$5k–$15k / yr</em><i style="--w:68%"></i></div>
+      <div class="lr"><span>Patient volume</span><em>$5k–$10k / yr</em><i style="--w:46%;--c:rgba(255,255,255,.55)"></i></div>
+    </div>
+    <div class="inner">
+      <h2 id="h2n" class="words">Every risky clause, with a price tag</h2>
+      <p class="rv">New doctors lose the most money when they change jobs. We find those clauses before you sign, and show what each one could cost you.</p>
+      <button class="btn lg rv" data-start>Review my contract <span class="arw" aria-hidden="true">→</span></button>
+    </div>
+    <div class="oc rep" data-speed="0" aria-hidden="true">
+      <div class="hd"><span class="bdg">RM</span><b>Your report</b><span class="more2">···</span></div>
+      <div class="row3"><div><b>4</b><span>Clauses flagged</span></div><div><b>$20k–$40k</b><span>Likely savings</span></div><div><b>24h</b><span>Turnaround</span></div></div>
+      <span class="stack"></span><span class="stack s2"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:center}
+.feat h2{margin-top:16px;font-size:clamp(32px,3.6vw,48px)}
+.feat .lead{margin-top:16px;font-size:17.5px;color:var(--ink2);max-width:480px}
+.feat .tlink{margin-top:24px}
+.vis{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:#d9dde3}
+.vis>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;filter:saturate(.9)}
+.up{position:absolute;left:4%;bottom:6%;width:min(250px,40%);background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 6px rgba(15,26,42,.08),0 24px 60px -20px rgba(15,26,42,.45)}
+.up b{display:block;font-size:14px;font-weight:600}
+.up .drop{margin-top:12px;border:1.5px dashed #c9ced6;border-radius:12px;padding:16px;text-align:center;font-size:13px;color:var(--mute)}
+.up .drop strong{display:block;color:var(--ink);font-size:14px;font-weight:560}
+.up .ln{margin-top:10px;font-size:12.5px;font-weight:560;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,80px)}
+.sp{padding-left:18px;border-left:1px solid var(--line);position:relative}
+.sp::before{content:"";position:absolute;left:-4px;top:0;width:7px;height:7px;background:var(--red)}
+.sp small{font-size:13px;color:var(--mute)}
+.sp b{display:block;margin-top:6px;font-size:18px;font-weight:600;letter-spacing:-.015em}
+.sp p{margin-top:6px;font-size:15px;color:var(--ink2)}
+@media (max-width:860px){.feat{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:640px){.vis{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}.vis>img{position:relative;height:auto;aspect-ratio:3/2;border-radius:20px}.up{position:relative;left:auto;bottom:auto;width:auto;margin:-22px 12px 0}}
+</style>
+<section class="band wrap" id="how" aria-labelledby="h2h">
+  <div class="feat">
+    <div>
+      <span class="eyebrow rv">Start from your phone</span>
+      <h2 id="h2h" class="words">Upload between shifts. Finish anywhere.</h2>
+      <p class="lead rv">Send a PDF, a Word file or photos of each page. If the contract is on your computer, we’ll email you a link to finish there.</p>
+      <a class="tlink rv" href="#" data-start>Start your review <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+    <div class="vis rv">
+      <img src="img/phone2.jpg" alt="A doctor in a white coat typing on her phone" width="1800" height="1175" loading="lazy">
+      <div class="up" id="upCard" aria-hidden="true"><b>Add your contract</b><div class="file"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 1.8h6.5L14 5.3v10a.9.9 0 01-.9.9H4a.9.9 0 01-.9-.9V2.7a.9.9 0 01.9-.9z" fill="#fff" stroke="#0f1a2a" stroke-width="1.3"/></svg><span style="overflow:hidden;text-overflow:ellipsis">Employment-Agreement.pdf</span></div><div class="pb"><i></i></div><div class="stt" id="upTxt">Uploading…</div><div class="ln">Email me a link instead →</div></div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="sp rv"><small>Step 1</small><b>Upload your contract</b><p>From Files, Google Drive or your camera.</p></div>
+    <div class="sp rv" style="transition-delay:.08s"><small>Step 2</small><b>We review every clause</b><p>Risks flagged and priced, clause by clause.</p></div>
+    <div class="sp rv" style="transition-delay:.16s"><small>Step 3</small><b>Get your report in 24 hours</b><p>Redlines and wording you can send back.</p></div>
+  </div>
+</section>
+
+<style>
+.plan{max-width:560px;margin:0 auto;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 30px 60px -44px rgba(15,26,42,.4)}
+.plan .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.plan h3{font-size:20px;letter-spacing:-.02em}
+.plan .price{font-size:52px;font-weight:600;letter-spacing:-.045em;line-height:1}
+.plan .price small{font-size:15px;font-weight:450;color:var(--mute);letter-spacing:0;margin-left:6px}
+.plan>p{margin-top:8px;font-size:15px;color:var(--ink2)}
+.plan ul{margin:22px 0 26px;padding:20px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:10px;font-size:15.5px}
+.plan li{display:flex;gap:12px}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 2.8 6-6.4' fill='none' stroke='%230f1a2a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan .btn{width:100%}
+.alt{margin-top:18px;text-align:center;font-size:15px;color:var(--ink2)}
+.alt button{border:0;background:none;padding:0;font:inherit;font-weight:560;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:980px;margin:clamp(48px,6vw,72px) auto 0}
+.bd{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px}
+.bd svg{flex:none}
+.bd b{display:block;font-size:15px;font-weight:600}
+.bd span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+@media (max-width:900px){.badges{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.badges{grid-template-columns:1fr}.plan{padding:24px}}
+</style>
+<section class="band wrap" id="pricing" aria-labelledby="h2p">
+  <div class="head">
+    <span class="eyebrow rv">Pricing</span>
+    <h2 id="h2p" class="words">One flat price. No hourly bills.</h2>
+  </div>
+  <div class="plan rv">
+    <div class="top"><h3>Full review</h3><div class="price">$199<small>flat</small></div></div>
+    <p>The financial analysis and the redline report together.</p>
+    <ul><li>Key terms in plain English</li><li>Risky clauses, with what each could cost you</li><li>Redlines and replacement wording</li><li>Up to 30 pages, report in 24 hours</li></ul>
+    <button class="btn dark lg" data-start data-plan="full">Review my contract <span class="arw" aria-hidden="true">→</span></button>
+  </div>
+  <p class="alt rv">Need only part of it? <button type="button" data-start data-plan="fin">Financial analysis, $50</button> or <button type="button" data-start data-plan="red">Redline report, $180</button></p>
+  <div class="badges">
+    <div class="bd rv"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5f6f8"/><circle cx="20" cy="20" r="10" fill="none" stroke="#0f1a2a" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="4.5" ry="10" fill="none" stroke="#0f1a2a" stroke-width="1.5"/><path d="M10 20h20M11.5 15h17M11.5 25h17" stroke="#0f1a2a" stroke-width="1.2"/></svg><span><b>ISO 27001</b>Certified security management</span></div>
+    <div class="bd rv"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5f6f8"/><rect x="13" y="18.5" width="14" height="10.5" rx="2.5" fill="none" stroke="#0f1a2a" stroke-width="1.6"/><path d="M16 18.5v-3a4 4 0 018 0v3" fill="none" stroke="#0f1a2a" stroke-width="1.6"/><circle cx="20" cy="23.5" r="1.4" fill="#0f1a2a"/></svg><span><b>AES-256</b>Your contract is encrypted</span></div>
+    <div class="bd rv"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5f6f8"/><path d="M20 10.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="#0f1a2a" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 20l2.4 2.4 4.6-4.8" fill="none" stroke="#0f1a2a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>SOC 2 Type 1</b>Independently audited controls</span></div>
+    <div class="bd rv"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5f6f8"/><g fill="#0f1a2a" id="stars"></g></svg><span><b>GDPR</b>Personal data handled by GDPR rules</span></div>
+  </div>
+</section>
+
+<style>
+.quote{max-width:860px;margin:0 auto;text-align:center}
+.quote blockquote{margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.025em;line-height:1.3;color:#b4bac4}
+.quote .who{display:inline-flex;align-items:center;gap:12px;margin-top:28px;font-size:15px;color:var(--mute);text-align:left}
+.quote .av{width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px dashed #c9ced6}
+.quote small{display:block;margin-top:18px;font-size:13px;color:var(--mute)}
+</style>
+<section class="band wrap" aria-label="Customer testimonial placeholder">
+  <div class="quote rv">
+    <blockquote>“A real physician testimonial goes here: the clause they changed, and what it saved them.”</blockquote>
+    <div class="who"><span class="av"></span><span>Name, specialty<br>Hospital or city</span></div>
+    <small>Placeholder for a real customer quote.</small>
+  </div>
+</section>
+
+<style>
+.qs{max-width:820px;margin:0 auto}
+.qs details{border-bottom:1px solid var(--line)}
+.qs details:first-child{border-top:1px solid var(--line)}
+.qs summary{display:flex;justify-content:space-between;gap:16px;padding:22px 0;cursor:pointer;list-style:none;font-size:17.5px;font-weight:560;letter-spacing:-.01em}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";flex:none;font-size:22px;line-height:1;color:var(--mute);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.qs details[open] summary::after{transform:rotate(45deg)}
+.qs p{padding:0 0 22px;font-size:16px;color:var(--ink2);max-width:680px;animation:fd .35s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}}
+</style>
+<section class="band wrap" id="faq" aria-labelledby="h2f">
+  <div class="head"><span class="eyebrow rv">FAQ</span><h2 id="h2f" class="words">Questions, answered</h2></div>
+  <div class="qs rv">
+    <details open><summary>Do you negotiate with my employer for me?</summary><p>No. You get the redlines and the exact wording to send, so you stay in charge of the conversation with your employer.</p></details>
+    <details><summary>Is this legal advice?</summary><p>No. Redline MD analyzes your contract and suggests wording. If your situation is complex, we recommend talking to a licensed attorney as well.</p></details>
+    <details><summary>Can I upload from my phone?</summary><p>Yes. Upload a PDF or Word file from Files or Google Drive, or take photos of each page. If it’s easier, we’ll email you a link to finish on your computer.</p></details>
+    <details><summary>What if my contract is longer than 30 pages?</summary><p>The $199 review covers up to 30 pages, which fits most physician contracts. For longer ones, contact us before you upload.</p></details>
+    <details><summary>When do I pay?</summary><p>At checkout, before the review starts. Your report arrives by email within 24 hours.</p></details>
+  </div>
+</section>
+
+<style>
+.final{position:relative;margin-top:clamp(88px,10vw,148px);border-radius:24px;overflow:hidden;min-height:clamp(440px,42vw,560px);display:flex;align-items:flex-end;background:#1b2230}
+.final img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;object-position:50% 45%;will-change:transform}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,.82) 0%,rgba(10,22,40,.55) 38%,rgba(10,22,40,.08) 68%,rgba(10,22,40,0) 100%),linear-gradient(180deg,rgba(10,22,40,0) 50%,rgba(10,22,40,.35))}
+.final .in2{position:relative;z-index:1;padding:clamp(24px,4vw,56px);width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.final h2{color:#fff;font-size:clamp(30px,3.6vw,50px);max-width:min(520px,56%)}
+@media (max-width:640px){.final h2{max-width:none}}
+.final h2 span{display:block;color:rgba(255,255,255,.64)}
+.final .btn{background:#fff;color:var(--ink)}.final .btn:hover{background:#eef0f3}
+@media (max-width:640px){.final .btn{width:100%}.final::after{background:linear-gradient(180deg,rgba(10,22,40,.25) 0%,rgba(10,22,40,.85) 75%)}.final img{object-position:62% 40%}}
+</style>
+<section class="wrap" aria-labelledby="h2e">
+  <div class="final" id="final">
+    <img src="img/final2.jpg" alt="A doctor in a white coat using a tablet" width="2400" height="1600" loading="lazy" id="finalImg">
+    <div class="in2">
+      <h2 id="h2e">Read your contract before you sign it. <span>Your report in 24 hours, for $199.</span></h2>
+      <button class="btn lg" data-start>Review my contract <span class="arw" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{margin-top:72px;border-top:1px solid var(--line);padding:36px 0 120px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}
+.foot img{height:36px;width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;color:var(--ink2)}
+.foot nav a{text-decoration:none}.foot nav a:hover{color:var(--ink)}
+.foot small{margin-left:auto;font-size:13px;color:var(--mute)}
+@media (max-width:760px){.foot small{margin-left:0;width:100%}}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;gap:12px;padding:10px 10px 10px 18px;background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(15,26,42,.08),0 16px 40px -12px rgba(15,26,42,.3);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dock.on{transform:none}
+.dock span{font-size:14px;color:var(--ink2);line-height:1.3}
+.dock b{display:block;color:var(--ink);font-size:16px}
+.dock .btn{margin-left:auto}
+@media (max-width:760px){.dock{display:flex}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="logo-redlinemd.png" alt="Redline MD" width="162" height="36">
+    <nav aria-label="Footer"><a href="#report">Sample report</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <small>Redesign concept by Aline da Silva. Not affiliated with Redline MD. Photos: Envato Elements previews.</small>
+  </div>
+</footer>
+<div class="dock" id="dock" aria-hidden="true"><span><b>$199 flat</b>Report in 24 hours</span><button class="btn dark" data-start tabindex="-1">Review my contract</button></div>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(15,26,42,.42);display:none;align-items:center;justify-content:center;padding:16px}
+.scrim.on{display:flex}
+.sheet{width:min(540px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:22px;padding:24px 24px 26px;box-shadow:0 30px 80px -20px rgba(15,26,42,.45);animation:upp .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes upp{from{transform:translateY(24px);opacity:0}}
+.sh-top{display:flex;align-items:center;gap:12px}
+.sh-top h2{font-size:22px;letter-spacing:-.02em}
+.x{margin-left:auto;width:40px;height:40px;border-radius:10px;border:0;background:var(--panel);font-size:22px;line-height:1;cursor:pointer;color:var(--ink2)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:18px 0 6px}
+.prog i{height:3px;border-radius:3px;background:#e6e8ec;overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.prog i.on::after{transform:scaleX(1)}
+.plabels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12.5px;color:var(--mute)}
+.pane{margin-top:20px}
+.pane[hidden]{display:none}
+.pane:not([hidden]){animation:fd .3s ease}
+.dz{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 18px;border:1.5px dashed #c9ced6;border-radius:16px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.dz:hover,.dz.over{border-color:var(--ink);background:#fafbfc}
+.dz b{font-size:16.5px}
+.dz span{font-size:14px;color:var(--mute)}
+.dz input{position:absolute;width:1px;height:1px;opacity:0}
+.files{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px}
+.files li{display:flex;justify-content:space-between;padding:10px 14px;border-radius:10px;background:var(--panel);margin-top:6px}
+.altm{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--panel);font-size:14.5px;color:var(--ink2)}
+.lnk{border:0;background:none;padding:0;font:inherit;font-weight:560;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.altm form{display:flex;gap:8px;margin-top:12px}
+.in{flex:1;height:48px;border:1px solid #d6dae0;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.in:focus{outline:2px solid var(--ink);outline-offset:1px}
+.ok{margin-top:10px;font-size:14px;color:var(--ink2)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt input{accent-color:var(--ink);width:20px;height:20px;flex:none}
+.opt b{display:block;font-size:16px;font-weight:580}
+.opt span{font-size:14px;color:var(--mute)}
+.opt em{margin-left:auto;font-style:normal;font-weight:620;font-size:18px;white-space:nowrap}
+.fld{display:block;margin-top:16px;font-size:14px;font-weight:540}
+.fld .in{display:block;width:100%;margin-top:6px}
+.sum{display:flex;justify-content:space-between;padding:16px 18px;border-radius:14px;background:var(--panel);font-size:15.5px}
+.sum b{font-size:18px}
+.pay{display:grid;gap:10px;margin-top:16px}
+.pay .btn{width:100%;height:54px}
+.fine{margin-top:12px;font-size:13px;color:var(--mute);text-align:center}
+.fine .lnk{color:var(--mute);font-weight:450}
+.nav2{display:flex;gap:10px;margin-top:22px}
+.nav2 .btn{flex:1}
+.done{text-align:center;padding:10px 0 4px}
+.done .ic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.done h3{font-size:24px;letter-spacing:-.02em}
+.done p{margin-top:8px;color:var(--ink2)}
+@media (max-width:600px){.scrim{align-items:flex-end;padding:0}.sheet{border-radius:20px 20px 0 0;max-height:92svh;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}}
+</style>
+<div class="scrim" id="scrim">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="sh-top"><h2 id="shT">Review my contract</h2><button class="x" type="button" id="shX" aria-label="Close">×</button></div>
+    <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="plabels" aria-hidden="true"><span>Upload</span><span>Package</span><span>Pay</span></div>
+    <div class="pane" data-p="0">
+      <label class="dz" id="drop">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="4" width="20" height="26" rx="3" fill="#fff" stroke="#0f1a2a" stroke-width="1.6"/><path d="M12 12h10M12 17h10M12 22h6" stroke="#0f1a2a" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <b>Add your contract</b><span>PDF, Word or photos · up to 30 pages</span>
+        <input type="file" id="file" accept=".pdf,.doc,.docx,image/*" multiple>
+      </label>
+      <ul class="files" id="files"></ul>
+      <div class="altm">On your phone and the file is on your computer? <button class="lnk" type="button" id="mailBtn">Email me a link to finish there</button>
+        <form id="mailF" hidden><input class="in" id="mailIn" type="email" placeholder="you@hospital.org" autocomplete="email" aria-label="Your email"><button class="btn dark" type="submit">Send</button></form>
+        <p class="ok" id="mailOk" hidden></p>
+      </div>
+      <div class="nav2"><button class="btn dark" type="button" id="go1" disabled>Continue</button></div>
+      <p class="fine"><button class="lnk" type="button" id="demo">Continue with a sample contract</button></p>
+    </div>
+    <div class="pane" data-p="1" hidden>
+      <div class="opts" role="radiogroup" aria-label="Package">
+        <label class="opt"><input type="radio" name="plan" value="full" checked><span><b>Full review</b><span>Financial analysis + redline report</span></span><em>$199</em></label>
+        <label class="opt"><input type="radio" name="plan" value="red"><span><b>Redline report</b><span>Redlines and replacement wording</span></span><em>$180</em></label>
+        <label class="opt"><input type="radio" name="plan" value="fin"><span><b>Financial analysis</b><span>What each clause could cost you</span></span><em>$50</em></label>
+      </div>
+      <label class="fld" for="rep">Where should we send your report?<input class="in" id="rep" type="email" placeholder="you@hospital.org" autocomplete="email"></label>
+      <div class="nav2"><button class="btn ghost" type="button" data-back>Back</button><button class="btn dark" type="button" id="go2">Continue</button></div>
+    </div>
+    <div class="pane" data-p="2" hidden>
+      <div class="sum"><span id="sumName">Full review</span><b id="sumPrice">$199</b></div>
+      <div class="pay">
+        <button class="btn dark" type="button" data-pay>Pay with Apple Pay</button>
+        <button class="btn ghost" type="button" data-pay>Pay with Google Pay</button>
+        <button class="btn ghost" type="button" data-pay>Pay by card</button>
+      </div>
+      <p class="fine">Secure checkout. In this prototype nothing is charged and no card details are collected.</p>
+      <div class="nav2"><button class="btn ghost" type="button" data-back>Back</button></div>
+    </div>
+    <div class="pane done" data-p="3" hidden>
+      <div class="ic"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 14.5l4.5 4.5L21 9" fill="none" stroke="#0f1a2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>You’re all set</h3>
+      <p id="doneMsg">Your report will arrive within 24 hours.</p>
+      <div class="nav2"><button class="btn ghost" type="button" id="shDone">Back to the site</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+  // GDPR star ring
+  const g=document.getElementById('stars');
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=20+9*Math.cos(a),y=20+9*Math.sin(a);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x.toFixed(2));c.setAttribute('cy',y.toFixed(2));c.setAttribute('r','1.5');g.append(c)}
+
+  // nav border
+  const nav=$('#nav');
+  // split headings into words for the grey-to-ink reveal
+  for(const h of $$('.words')){const t=h.textContent.trim().split(/\s+/);h.innerHTML=t.map((w,i)=>`<span class="w" style="transition-delay:${i*45}ms">${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join(' ')}
+
+  // reveal on view
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}}},{rootMargin:'0px 0px -12% 0px'});
+  $$('.rv,.words').forEach(el=>io.observe(el));
+
+  const ioB=new IntersectionObserver(([e])=>{if(e.isIntersecting){e.target.classList.add('on');ioB.disconnect()}},{threshold:.25});
+  ioB.observe($('.navyband'));
+
+  // hero clause redline draws when visible
+  const clause=$('#heroClause');
+  const ioC=new IntersectionObserver(([e])=>{if(e.isIntersecting){setTimeout(()=>clause.classList.add('go'),300);ioC.disconnect()}},{threshold:.6});
+  ioC.observe(clause);
+
+  // count-up stats
+  const fmt=n=>n.toLocaleString('en-US');
+  const ioN=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;ioN.unobserve(e.target);const el=e.target,to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';if(reduce){el.textContent=pre+fmt(to)+suf;continue}const t0=performance.now(),d=1300;const step=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=pre+fmt(v)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}},{threshold:.6});
+  $$('[data-count]').forEach(el=>ioN.observe(el));
+
+  // scroll-linked motion: hero fan, photo parallax, floating chips
+  const stage=$('#stage'),heroImg=$('#heroImg'),sides=$$('.fan .side'),mainCard=$('.fan .main'),fls=$$('.oc[data-speed]'),band=$('.navyband'),finalImg=$('#finalImg'),fin=$('#final');
+  let ticking=false;
+  const frame=()=>{
+    ticking=false;
+    nav.classList.toggle('on',scrollY>8);
+    if(reduce)return;
+    const vh=innerHeight;
+    const r=stage.getBoundingClientRect();
+    const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height*.4)));
+    heroImg.style.transform=`translateY(${(-p*6).toFixed(2)}%)`;
+    if(innerWidth>1100){
+      const room=(r.width-mainCard.offsetWidth)/2-28;for(const s of sides){const d=+s.dataset.side,off=Math.min(175+110*p,room);s.style.transform=`translate(${(d*off).toFixed(1)}px,${-(16+26*p)}px) rotate(${d*(3+4*p)}deg)`}
+      mainCard.style.transform=`translateY(${(-14*p).toFixed(1)}px)`;
+    }
+    const br=band.getBoundingClientRect();
+    if(br.bottom>0&&br.top<vh){const q=(vh-br.top)/(vh+br.height);if(innerWidth>1180)for(const f of fls)f.style.transform=`translateY(${((q-.5)*+f.dataset.speed*900).toFixed(1)}px)`}
+    const fr=fin.getBoundingClientRect();
+    if(fr.bottom>0&&fr.top<vh){const q=(vh-fr.top)/(vh+fr.height);finalImg.style.transform=`translateY(${(-q*10).toFixed(2)}%)`}
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',frame);frame();
+
+
+  // typewriter for the replacement wording
+  const t1=$('#t1'),t2=$('#t2'),A='…the sign-on bonus ',B='is prorated after year one.';
+  const typeIt=()=>{if(reduce){t1.textContent=A;t2.textContent=B;return}let i=0;const n=A.length+B.length;const tick=()=>{i++;t1.textContent=A.slice(0,Math.min(i,A.length));t2.textContent=i>A.length?B.slice(0,i-A.length):'';if(i<n)setTimeout(tick,i>A.length?55:35)};setTimeout(tick,500)};
+  const ioT=new IntersectionObserver(([e])=>{if(e.isIntersecting){typeIt();ioT.disconnect()}},{threshold:.6});
+  ioT.observe($('#type'));
+
+  // upload card loops while visible
+  const up=$('#upCard'),upTxt=$('#upTxt');let upTimer=null;
+  const cycle=()=>{up.classList.remove('go');upTxt.textContent='Uploading…';setTimeout(()=>{up.classList.add('go');setTimeout(()=>{upTxt.textContent='Uploaded · report in 24 hours'},2100)},300)};
+  const ioU=new IntersectionObserver(([e])=>{if(e.isIntersecting){if(reduce){up.classList.add('go');upTxt.textContent='Uploaded · report in 24 hours';return}cycle();upTimer=setInterval(cycle,5200)}else{clearInterval(upTimer)}},{threshold:.5});
+  ioU.observe(up);
+
+  // sticky mobile CTA
+  const dock=$('#dock');let pastHero=false,atEnd=false;
+  const setDock=()=>{const on=pastHero&&!atEnd;dock.classList.toggle('on',on);dock.setAttribute('aria-hidden',String(!on));dock.querySelector('button').tabIndex=on?0:-1};
+  new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting&&e.boundingClientRect.top<0;setDock()}).observe($('.hrow'));
+  new IntersectionObserver(([e])=>{atEnd=e.isIntersecting;setDock()}).observe(fin);
+
+  // start flow
+  const scrim=$('#scrim'),panes=[...scrim.querySelectorAll('.pane')],bars=[...scrim.querySelectorAll('.prog i')];
+  const prices={full:['Full review','$199'],red:['Redline report','$180'],fin:['Financial analysis','$50']};
+  let step=0,lastFocus=null;
+  const show=n=>{step=n;panes.forEach((p,i)=>p.hidden=i!==n);bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(n,2)));const plan=scrim.querySelector('input[name=plan]:checked').value;$('#sumName').textContent=prices[plan][0];$('#sumPrice').textContent=prices[plan][1]};
+  const open=plan=>{lastFocus=document.activeElement;if(plan){const r=scrim.querySelector(`input[name=plan][value="${plan}"]`);if(r)r.checked=true}show(0);scrim.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#shX').focus(),30)};
+  const close=()=>{scrim.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+  for(const b of $$('[data-start]'))b.addEventListener('click',e=>{e.preventDefault();open(b.dataset.plan)});
+  $('#shX').addEventListener('click',close);$('#shDone').addEventListener('click',close);
+  scrim.addEventListener('click',e=>{if(e.target===scrim)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&scrim.classList.contains('on'))close()});
+  const file=$('#file'),files=$('#files'),go1=$('#go1'),drop=$('#drop');
+  const listFiles=list=>{files.innerHTML='';for(const f of list){const li=document.createElement('li');const n=document.createElement('span');n.textContent=f.name;const s=document.createElement('span');s.textContent=f.size?Math.max(1,Math.round(f.size/1024))+' KB':'sample';li.append(n,s);files.append(li)}go1.disabled=!list.length};
+  file.addEventListener('change',()=>listFiles([...file.files]));
+  ['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+  drop.addEventListener('drop',e=>{e.preventDefault();listFiles([...e.dataTransfer.files])});
+  $('#demo').addEventListener('click',()=>{listFiles([{name:'Employment-Agreement-Sample.pdf',size:0}]);show(1)});
+  go1.addEventListener('click',()=>show(1));$('#go2').addEventListener('click',()=>show(2));
+  for(const b of scrim.querySelectorAll('[data-back]'))b.addEventListener('click',()=>show(Math.max(0,step-1)));
+  scrim.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',()=>show(step)));
+  for(const b of scrim.querySelectorAll('[data-pay]'))b.addEventListener('click',()=>{const em=$('#rep').value.trim();$('#doneMsg').textContent=em?`Your report will arrive at ${em} within 24 hours. (Prototype: nothing was charged or sent.)`:'Your report will arrive by email within 24 hours. (Prototype: nothing was charged or sent.)';show(3)});
+  const mailF=$('#mailF'),mailOk=$('#mailOk');
+  $('#mailBtn').addEventListener('click',()=>{mailF.hidden=false;$('#mailIn').focus()});
+  mailF.addEventListener('submit',e=>{e.preventDefault();const v=$('#mailIn').value.trim();mailOk.hidden=false;mailOk.textContent=(!v||!v.includes('@'))?'Add an email address first.':`We’d email a link to ${v} so you can finish on your computer. (Prototype: no email is sent.)`});
+}
+</script>
+</body>
+</html>
